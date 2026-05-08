@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earnify Tools</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:#0f0f1a;
+  color:white;
+}
+nav {
+  display:flex;
+  justify-content:space-between;
+  padding:15px;
+  background:#1a1a2e;
+}
+nav button {
+  padding:8px 12px;
+  background:#6c5ce7;
+  border:none;
+  color:white;
+  cursor:pointer;
+}
+.container {
+  padding:20px;
+  text-align:center;
+}
+input, textarea {
+  width:80%;
+  padding:10px;
+  margin:10px;
+}
+button {
+  padding:10px;
+  margin:5px;
+  background:#6c5ce7;
+  border:none;
+  color:white;
+  cursor:pointer;
+}
+.box {
+  background:#1a1a2e;
+  padding:20px;
+  margin:20px auto;
+  width:80%;
+}
+.hidden { display:none; }
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>💸 Earnify</h2>
+  <div>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('login')">Login</button>
+    <button onclick="showPage('signup')">Signup</button>
+    <button onclick="showPage('dashboard')">Dashboard</button>
+  </div>
+</nav>
+
+<div id="home" class="container">
+  <h1>🚀 Free Tools to Boost Productivity</h1>
+  <p>Use tools and earn ideas 💰</p>
+
+  <div class="box">
+    <h2>💎 Premium Plan</h2>
+    <p>₹99/month</p>
+    <button>Upgrade</button>
+  </div>
+</div>
+
+<div id="login" class="container hidden">
+  <h2>Login</h2>
+  <input id="loginEmail" placeholder="Email"><br>
+  <input id="loginPass" type="password" placeholder="Password"><br>
+  <button onclick="login()">Login</button>
+</div>
+
+<div id="signup" class="container hidden">
+  <h2>Signup</h2>
+  <input id="signupEmail" placeholder="Email"><br>
+  <input id="signupPass" type="password" placeholder="Password"><br>
+  <button onclick="signup()">Signup</button>
+</div>
+
+<div id="dashboard" class="container hidden">
+  <h2>Dashboard Tools</h2>
+
+  <div class="box">
+    <textarea id="textInput" placeholder="Enter text..."></textarea><br>
+    <button onclick="upper()">UPPER</button>
+    <button onclick="lower()">lower</button>
+    <button onclick="count()">Count Words</button>
+    <p id="result"></p>
+  </div>
+
+  <div class="box">
+    <h3>Instagram Bio Generator</h3>
+    <input id="bioName" placeholder="Your Name">
+    <button onclick="generateBio()">Generate</button>
+    <p id="bioResult"></p>
+  </div>
+
+</div>
+
+<script>
+function showPage(page) {
+  document.querySelectorAll('.container').forEach(el => el.classList.add('hidden'));
+  document.getElementById(page).classList.remove('hidden');
+}
+
+function signup() {
+  let email = document.getElementById('signupEmail').value;
+  let pass = document.getElementById('signupPass').value;
+  localStorage.setItem('user', JSON.stringify({email, pass}));
+  alert("Signup Successful!");
+}
+
+function login() {
+  let email = document.getElementById('loginEmail').value;
+  let pass = document.getElementById('loginPass').value;
+  let user = JSON.parse(localStorage.getItem('user'));
+
+  if(user && user.email === email && user.pass === pass) {
+    alert("Login Success!");
+    showPage('dashboard');
+  } else {
+    alert("Invalid login");
+  }
+}
+
+function upper() {
+  let text = document.getElementById('textInput').value;
+  document.getElementById('textInput').value = text.toUpperCase();
+}
+
+function lower() {
+  let text = document.getElementById('textInput').value;
+  document.getElementById('textInput').value = text.toLowerCase();
+}
+
+function count() {
+  let text = document.getElementById('textInput').value;
+  let words = text.trim().split(/\s+/).length;
+  document.getElementById('result').innerText = "Words: " + words;
+}
+
+function generateBio() {
+  let name = document.getElementById('bioName').value;
+  document.getElementById('bioResult').innerText =
+    name + " | Hustler 💸 | Dream Big 🚀 | Work Hard 🔥";
+}
+</script>
+
+</body>
+</html>
